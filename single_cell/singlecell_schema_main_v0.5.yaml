@@ -109,7 +109,7 @@ classes:
         required: true
         description: The sorting or visualisation technology used.
         examples:
-        - value: Vizgen
+        - value: 10x Genomics Chromium
         slot_uri: ei:technology
         domain: Study
         range: string
@@ -120,11 +120,11 @@ classes:
         required: false
         description: Specifies the terms under which the data associated with the
           study can be used, shared, or reused. It informs users how they may legally
-          reference, distribute, or build upon the study. Common licenses include
+          reference, distribute, or build upon the study. Common licences include
           Creative Commons (e.g., CC BY 4.0), which require attribution to the original
           authors when the data is cited or reused.
         examples:
-        - value: MIT
+        - value: CC-BY-4.0
         slot_uri: ei:licence
         domain: Study
         range: enum
@@ -159,7 +159,7 @@ classes:
         description: The substance, mixture, product, or apparatus used to verify
           that a process which is part of an investigation delivers a true positive
         examples:
-        - value: substance1
+        - value: Universal Human Reference RNA
         slot_uri: mixs:pos_cont_type
         domain: Study
         range: string
@@ -182,8 +182,8 @@ classes:
       associated_resource:
         identifier: false
         required: false
-        description: A related resource that is referenced, cited, or otherwise associated
-          to the sequence.
+        description: A related resource that is referenced, cited or otherwise associated
+          with the study.
         examples:
         - value: https://arctos.database.museum/media/10520962 | https://arctos.database.museum/media/10520964
         slot_uri: mixs:associated_resource
@@ -242,7 +242,7 @@ classes:
       orcid_id:
         identifier: false
         required: false
-        description: A 16-digit number that uniquely identify researchers.
+        description: A 16-digit number that uniquely identifies researchers.
         examples:
         - value: 0000-1234-5678-9012
         slot_uri: ei:orcid_id
@@ -301,7 +301,7 @@ classes:
       funder:
         identifier: false
         required: false
-        description: A person or organization that supports (sponsors) something through
+        description: A person or organisation that supports (sponsors) something through
           some kind of financial contribution.
         examples:
         - value: BBSRC
@@ -327,8 +327,7 @@ classes:
       study_id:
         identifier: false
         required: true
-        description: A unique alphanumeric identifier for the  study if referring
-          to
+        description: A unique alphanumeric identifier for this study.
         examples:
         - value: STUDY001
         slot_uri: ei:study_id
@@ -358,7 +357,7 @@ classes:
           name must accurately correspond to the Taxon ID provided to ensure correct
           taxonomic classification.
         examples:
-        - value: Salvelinus alpinus
+        - value: Homo sapiens
         slot_uri: ontology:scientific_name
         domain: Sample
         range: BIOSAMPLEACCESSION_EXT_FIELD
@@ -367,12 +366,12 @@ classes:
       taxon_id:
         identifier: false
         required: true
-        description: "A unique identifier (usually from a recognized taxonomy database\
-          \ like NCBI Taxonomy) that corresponds to the organism\u2019s scientific\
-          \ name. It must be accurately matched to the provided scientificName to\
-          \ maintain consistency and traceability in biological records."
+        description: A unique identifier (usually from a recognised taxonomy database
+          like NCBI Taxonomy) that corresponds to the organism's scientific name.
+          It must be accurately matched to the provided scientific name to maintain
+          consistency and traceability in biological records.
         examples:
-        - value: '8036'
+        - value: '9606'
         slot_uri: ontology:taxon_id
         domain: Sample
         range: BIOSAMPLEACCESSION_EXT_FIELD
@@ -420,9 +419,9 @@ classes:
       protocol_name:
         identifier: false
         required: true
-        description: A descriptive name of the protocol used for single-cell sequencing.
+        description: A descriptive name of the protocol used.
         examples:
-        - value: 10X Genomics Single Cell 3' Library Prep
+        - value: Enzymatic dissociation with collagenase IV
         slot_uri: ei:protocol_name
         domain: Dissociation
         range: string
@@ -444,9 +443,9 @@ classes:
         identifier: false
         required: false
         description: Description of the specificity markers used to isolate cell populations,
-          e.g. 'CD45+'. Please contact FAANG DCC to add more terms.
+          e.g. 'CD45+'.
         examples:
-        - value: CD45
+        - value: CD45+
         slot_uri: faang:enrichment_markers
         domain: Dissociation
         range: string
@@ -565,7 +564,7 @@ classes:
         required: true
         description: Sample name or BioSample ID for a specimen record.
         examples:
-        - value: SSC_INRAE_GUT_ORGANOID_100I
+        - value: HUMAN_LIVER_DONOR1
         slot_uri: faang:derived_from
         domain: Dissociation
         range: string
@@ -627,7 +626,7 @@ classes:
         description: The type of suspension used to keep cells in solution during
           processing.
         examples:
-        - value: Cell
+        - value: Nuclei
         slot_uri: ei:suspension_type
         domain: Cell Suspension
         range: enum
@@ -636,8 +635,7 @@ classes:
       cell_count:
         identifier: false
         required: false
-        description: An number representing the number of cells in the sequencing
-          library.
+        description: The number of cells in the cell suspension.
         examples:
         - value: '10000'
         slot_uri: ei:cell_count
@@ -683,8 +681,7 @@ classes:
       suspension_concentration_cells_per_%C2%B5l:
         identifier: false
         required: false
-        description: "The concentration of cells in the suspension in microlitres\
-          \ (\xB5L)."
+        description: "The concentration of cells per microlitre (\xB5L)."
         examples:
         - value: '1000'
         slot_uri: ei:suspension_concentration_cells_per_%C2%B5l
@@ -731,8 +728,7 @@ classes:
       cell_number:
         identifier: false
         required: false
-        description: An number representing the number of cells in the sequencing
-          library.
+        description: The number of cells in the cell suspension, given as a range.
         examples:
         - value: 101-10000
         slot_uri: tol:cell_number
@@ -744,7 +740,8 @@ classes:
         identifier: false
         required: true
         description: Link to protocol describing how the cells were purified.
-        examples: []
+        examples:
+        - value: https://example.com/protocols/dead_cell_and_debris_removal.pdf
         slot_uri: faang:purification_protocol
         domain: Cell Suspension
         range: string
@@ -801,12 +798,10 @@ classes:
       library_prep_kit:
         identifier: false
         required: true
-        description: Packaged kits (containing adapters, indexes, enzymes, buffers
-          etc.), tailored for specific sequencing workflows, which allow the simplified
-          preparation of sequencing-ready libraries for small genomes, amplicons,
-          and plasmids
+        description: The name of the commercial kit used to prepare the sequencing
+          library.
         examples:
-        - value: 10X Genomics Single Cell 3' v3
+        - value: 10X Genomics Single Cell 3' v3.1
         slot_uri: mixs:library_prep_kit
         domain: Library Preparation
         range: string
@@ -817,7 +812,7 @@ classes:
         required: true
         description: The version number of the library preparation kit used for sequencing.
         examples:
-        - value: '2'
+        - value: '3.1'
         slot_uri: ontology:library_prep_kit_version
         domain: Library Preparation
         range: string
@@ -849,9 +844,8 @@ classes:
       average_size_distribution:
         identifier: false
         required: false
-        description: The average length of RNA fragments in base pairs (BP) after
-          library preparation, indicating the quality and suitability of the RNA for
-          sequencing.
+        description: The average length, in base pairs (bp), of the cDNA fragments
+          in the final sequencing library, including adapters.
         examples:
         - value: '350'
         slot_uri: ei:average_size_distribution
@@ -865,7 +859,7 @@ classes:
         description: The library construction method (including version) that was
           used.
         examples:
-        - value: Smart-Seq2
+        - value: 10x Genomics Chromium Single Cell 3'
         slot_uri: ei:lib_construction_method
         domain: Library Preparation
         range: string
@@ -889,7 +883,7 @@ classes:
         description: The type of primer used for reverse transcription. This allows
           users to identify content of the cDNA library input for mRNA.
         examples:
-        - value: Random
+        - value: Oligo-dT
         slot_uri: ei:primer
         domain: Library Preparation
         range: enum
@@ -900,7 +894,7 @@ classes:
         required: false
         description: The end from which the molecule was sequenced.
         examples:
-        - value: 5'
+        - value: 3'
         slot_uri: ei:primeness
         domain: Library Preparation
         range: enum
@@ -921,9 +915,9 @@ classes:
         identifier: false
         required: false
         description: The Complementary DNA (cDNA) strand of the library from which
-          the reads derived from - sense (first), antisense (second), both or none.
+          the reads were derived - sense (first), antisense (second), both or none.
         examples:
-        - value: Antisense
+        - value: Sense
         slot_uri: ei:library_strand
         domain: Library Preparation
         range: enum
@@ -933,7 +927,7 @@ classes:
         identifier: false
         required: false
         description: External RNA added to the sample as a control to assess technical
-          variability and normalization in RNA-sequencing. State whether spike-in
+          variability and normalisation in RNA-sequencing. State whether spike-in
           was used.
         examples:
         - value: 'Yes'
@@ -948,7 +942,7 @@ classes:
         description: The specific type of external RNA used for spiking in, often
           indicating the source or nature of the control RNA.
         examples:
-        - value: Synthetic RNA
+        - value: ERCC RNA Spike-In Mix 1
         slot_uri: ei:spike_type
         domain: Library Preparation
         range: string
@@ -974,7 +968,7 @@ classes:
           barcode sequence (A, C, G, T), not a plate or well identifier should be
           specified.
         examples:
-        - value: ATCACG
+        - value: AGTGTTACCT
         slot_uri: ei:i5_index
         domain: Library Preparation
         range: string
@@ -987,7 +981,7 @@ classes:
           in multiplexed sequencing runs. The nucleotide sequence (A, C, G, T), not
           a plate or well identifier should be specified.
         examples:
-        - value: CGATGT
+        - value: GTAACATGCG
         slot_uri: ei:i7_index
         domain: Library Preparation
         range: string
@@ -1056,7 +1050,12 @@ classes:
         identifier: false
         required: false
         description: The design of the library including details of how it was constructed.
-        examples: []
+        examples:
+        - value: 10x Genomics Chromium Single Cell 3' v3.1 gene expression library.
+            Poly(dT)-primed reverse transcription in GEMs
+        - value: cDNA amplified for 12 cycles
+        - value: fragmented and dual-indexed. Sequenced 28 bp Read 1 (cell barcode
+            + UMI) and 90 bp Read 2 (cDNA).
         slot_uri: ei:design_description
         domain: Library Preparation
         range: string
@@ -1068,7 +1067,7 @@ classes:
         description: The method used to select for or against, enrich, or screen the
           material being sequenced.
         examples:
-        - value: RANDOM PCR
+        - value: cDNA
         slot_uri: ei:library_selection
         domain: Library Preparation
         range: enum
@@ -1079,7 +1078,7 @@ classes:
         required: true
         description: The type of source material that is being sequenced.
         examples:
-        - value: GENOMIC
+        - value: TRANSCRIPTOMIC SINGLE CELL
         slot_uri: ei:library_source
         domain: Library Preparation
         range: enum
@@ -1099,11 +1098,11 @@ classes:
       nucl_acid_amp:
         identifier: false
         required: false
-        description: A link to a literature reference, electronic resource or a standard
-          operating procedure (SOP), that describes the enzymatic amplification (PCR,
-          TMA, NASBA) of specific nucleic acids. The link can be a PMID, DOI or URL.
+        description: A link to a literature reference, protocol or standard operating
+          procedure (SOP) describing how the cDNA was amplified. The link can be a
+          PMID, DOI or URL.
         examples:
-        - value: https://phylogenomics.me/protocols/16s-pcr-protocol/
+        - value: https://example.com/protocols/10x_3prime_v3.1_cdna_amplification.pdf
         slot_uri: mixs:nucl_acid_amp
         domain: Library Preparation
         range: string
@@ -1112,11 +1111,11 @@ classes:
       nucl_acid_ext:
         identifier: false
         required: false
-        description: A link to a literature reference, electronic resource or a standard
-          operating procedure (SOP), that describes the material separation to recover
-          the nucleic acid fraction from a sample
+        description: A link to a literature reference, protocol or SOP describing
+          how the cells or nuclei were isolated, or how RNA was extracted, before
+          library preparation. The link can be a PMID, DOI or URL.
         examples:
-        - value: https://mobio.com/media/wysiwyg/pdfs/protocols/12888.pdf
+        - value: https://example.com/protocols/nuclei_isolation_frozen_tissue.pdf
         slot_uri: mixs:nucl_acid_ext
         domain: Library Preparation
         range: string
@@ -1128,7 +1127,7 @@ classes:
         description: The total amount or size (volume (ml), mass (g) or area (m2)
           ) of sample collected
         examples:
-        - value: 5 litre
+        - value: 50 milligram
         slot_uri: mixs:samp_size
         domain: Library Preparation
         range: string
@@ -1137,11 +1136,10 @@ classes:
       estimated_size:
         identifier: false
         required: false
-        description: The estimated size of the genome prior to sequencing in base
-          pairs (bp). Of particular importance in the sequencing of (eukaryotic) genome
-          which could remain in draft form for a long or unspecified period
+        description: The estimated haploid genome size of the organism, in base pairs
+          (bp).
         examples:
-        - value: '300000'
+        - value: '3100000000'
         slot_uri: mixs:estimated_size
         domain: Library Preparation
         range: string
@@ -1150,10 +1148,10 @@ classes:
       samp_vol_we_dna_ext:
         identifier: false
         required: false
-        description: Volume (ml) or mass (g) of total collected sample processed for
-          DNA extraction.
+        description: Volume (millilitre) or mass (gram or milligram) of sample used
+          for cell or nuclei isolation.
         examples:
-        - value: 1500 milliliter
+        - value: 25 milligram
         slot_uri: mixs:samp_vol_we_dna_ext
         domain: Library Preparation
         range: string
@@ -1162,9 +1160,10 @@ classes:
       lib_vector:
         identifier: false
         required: false
-        description: Cloning vector type(s) used in construction of libraries
+        description: The cloning vector used to construct the library, if any. Enter
+          'Not applicable' for droplet-based or plate-based single-cell libraries.
         examples:
-        - value: Bacteriophage P1
+        - value: Not applicable
         slot_uri: mixs:lib_vector
         domain: Library Preparation
         range: string
@@ -1173,11 +1172,11 @@ classes:
       adapters:
         identifier: false
         required: false
-        description: Adapters provide priming sequences for both amplification and
-          sequencing of the sample-library fragments. Both adapters should be reported;
-          in uppercase letters
+        description: The adapter sequences used for amplification and sequencing of
+          the library, e.g. Illumina P5 and P7. Report both adapters in uppercase,
+          separated by a semicolon (;).
         examples:
-        - value: AATGATACGGCGACCACCGAGATCTACACGCT;CAAGCAGAAGACGGCATACGAGAT
+        - value: AATGATACGGCGACCACCGAGATCTACAC;CAAGCAGAAGACGGCATACGAGAT
         slot_uri: mixs:adapters
         domain: Library Preparation
         range: string
@@ -1190,8 +1189,8 @@ classes:
           or after retrieving the sample from environment, or a link to the relevant
           protocol(s) performed
         examples:
-        - value: filtering of seawater
-        - value: storing samples in ethanol
+        - value: "Tissue minced and digested with collagenase IV for 30 min at 37\
+            \ \xB0C"
         slot_uri: mixs:samp_mat_process
         domain: Library Preparation
         range: string
@@ -1212,7 +1211,8 @@ classes:
         identifier: false
         required: true
         description: A link to the protocol for pool of specimens creation.
-        examples: []
+        examples:
+        - value: https://example.com/protocols/cell_hashing_sample_pooling.pdf
         slot_uri: faang:pool_creation_protocol
         domain: Library Preparation
         range: string
@@ -1248,7 +1248,7 @@ classes:
         required: true
         description: The name of the sequencing platform used for the experiment.
         examples:
-        - value: Pacbio
+        - value: Illumina
         slot_uri: ontology:sequencing_platform_name
         domain: Sequencing
         range: string
@@ -1284,7 +1284,7 @@ classes:
         description: The type of read that contains the Unique Molecular Identifier
           (UMI) barcode.
         examples:
-        - value: index2
+        - value: read1
         slot_uri: ei:umi_barcode_read
         domain: Sequencing
         range: enum
@@ -1296,7 +1296,7 @@ classes:
         description: The offset in sequence of the Unique Molecular Identifier (UMI)
           identifying barcode.
         examples:
-        - value: '0'
+        - value: '16'
         slot_uri: ei:umi_barcode_offset
         domain: Sequencing
         range: string
@@ -1308,7 +1308,7 @@ classes:
         description: The size of the Unique Molecular Identifier (UMI) identifying
           barcode.
         examples:
-        - value: '10'
+        - value: '12'
         slot_uri: ei:umi_barcode_size
         domain: Sequencing
         range: string
@@ -1317,9 +1317,9 @@ classes:
       cell_barcode_read:
         identifier: false
         required: false
-        description: The type of read that contains the UMI barcode.
+        description: The type of read that contains the cell barcode.
         examples:
-        - value: index1
+        - value: read1
         slot_uri: ontology:cell_barcode_read
         domain: Sequencing
         range: enum
@@ -1329,8 +1329,7 @@ classes:
         identifier: false
         required: false
         description: The offset in sequence of the cell identifying barcode.
-        examples:
-        - value: '10'
+        examples: []
         slot_uri: ontology:cell_barcode_offset
         domain: Sequencing
         range: string
@@ -1339,9 +1338,9 @@ classes:
       cell_barcode_size:
         identifier: false
         required: false
-        description: The offset in sequence of the cell identifying barcode.
+        description: The length, in bases, of the cell barcode.
         examples:
-        - value: '0'
+        - value: '16'
         slot_uri: ontology:cell_barcode_size
         domain: Sequencing
         range: string
@@ -1350,10 +1349,9 @@ classes:
       cdna_read:
         identifier: false
         required: true
-        description: The actual nucleotide sequence obtained from Complementary DNA
-          (cDNA) during sequencing.
+        description: The type of read that contains the Complementary DNA (cDNA) sequence.
         examples:
-        - value: read1
+        - value: read2
         slot_uri: ontology:cdna_read
         domain: Sequencing
         range: enum
@@ -1365,8 +1363,7 @@ classes:
         description: The starting position of the Complementary DNA (cDNA) read within
           the entire sequence, indicating where the read begins after any barcodes
           or technical sequences.
-        examples:
-        - value: '6'
+        examples: []
         slot_uri: ontology:cdna_read_offset
         domain: Sequencing
         range: string
@@ -1377,7 +1374,7 @@ classes:
         required: false
         description: The size of the Complementary DNA (cDNA) read.
         examples:
-        - value: '75'
+        - value: '90'
         slot_uri: ontology:cdna_read_size
         domain: Sequencing
         range: string
@@ -1386,9 +1383,10 @@ classes:
       lib_size:
         identifier: false
         required: false
-        description: Total number of clones in the library prepared for the project
+        description: The estimated number of cells (cell barcodes) captured in the
+          library.
         examples:
-        - value: '50'
+        - value: '10000'
         slot_uri: mixs:lib_size
         domain: Sequencing
         range: string
@@ -1397,13 +1395,11 @@ classes:
       compl_score:
         identifier: false
         required: false
-        description: 'Completeness score is typically based on either the fraction
-          of markers found as compared to a database or the percent of a genome found
-          as compared to a closely related reference genome. High Quality Draft: >90%,
-          Medium Quality Draft: >50%, and Low Quality Draft: < 50% should have the
-          indicated completeness scores'
+        description: Completeness of the reference genome or transcriptome used for
+          alignment, given as a quality category (high, med or low) and a percentage,
+          separated by a semicolon (;).
         examples:
-        - value: med;60%
+        - value: high;99%
         slot_uri: mixs:compl_score
         domain: Sequencing
         range: string
@@ -1412,9 +1408,9 @@ classes:
       lib_reads_seq:
         identifier: false
         required: false
-        description: Total number of clones sequenced from the library
+        description: The total number of reads sequenced from the library.
         examples:
-        - value: '20'
+        - value: '400000000'
         slot_uri: mixs:lib_reads_seq
         domain: Sequencing
         range: string
@@ -1423,10 +1419,10 @@ classes:
       number_contig:
         identifier: false
         required: false
-        description: Total number of contigs in the cleaned/submitted assembly that
-          makes up a given genome, SAG, MAG, or UViG
+        description: The number of sequences (chromosomes and contigs) in the reference
+          genome used for alignment.
         examples:
-        - value: '40'
+        - value: '25'
         slot_uri: mixs:number_contig
         domain: Sequencing
         range: string
@@ -1435,11 +1431,9 @@ classes:
       num_replicons:
         identifier: false
         required: false
-        description: Reports the number of replicons in a nuclear genome of eukaryotes,
-          in the genome of a bacterium or archaea or the number of segments in a segmented
-          virus. Always applied to the haploid chromosome count of a eukaryote
+        description: The haploid chromosome count of the organism.
         examples:
-        - value: '2'
+        - value: '23'
         slot_uri: mixs:num_replicons
         domain: Sequencing
         range: string
@@ -1461,13 +1455,23 @@ classes:
       file_derived_from:
         identifier: false
         required: false
-        description: The name of the file that was used to generate the analysis derived
-          data.
+        description: The name of the file containing the analysis-derived data.
         examples:
-        - value: file1_sequencing.json
+        - value: single_cell_analysis_derived_from_file1.json
         slot_uri: ei:file_derived_from
         domain: Analysis Derived Data
         range: file
+        multivalued: false
+        inlined: false
+      file_derived_from_checksum:
+        identifier: false
+        required: false
+        description: The checksum of the file containing the analysis-derived data.
+        examples:
+        - value: d176f12fc60b402f06c70d4670289b90
+        slot_uri: ei:file_derived_from_checksum
+        domain: Analysis Derived Data
+        range: string
         multivalued: false
         inlined: false
       inferred_cell_type:
@@ -1485,11 +1489,10 @@ classes:
       post_analysis_cell_well_quality:
         identifier: false
         required: false
-        description: 'Performer defined measure of whether the read output
-
-          from the cell was included in the sequencing analysis. For example, cells
-          might be excluded if a threshold percentage of reads did not map to the
-          genome or if pre-sequencing quality measures were not passed.'
+        description: Performer defined measure of whether the read output from the
+          cell was included in the sequencing analysis. For example, cells might be
+          excluded if a threshold percentage of reads did not map to the genome or
+          if pre-sequencing quality measures were not passed.
         examples:
         - value: Pass
         slot_uri: ei:post_analysis_cell_well_quality
@@ -1622,15 +1625,13 @@ classes:
         range: string
         multivalued: false
         inlined: false
-      reference_genome:
-        identifier: false
-        required: false
-        description: Indicate version and include stable link to genome data (or attach
-          genome fasta file).
+      raw_data_processing_id:
+        identifier: true
+        required: true
+        description: A unique alphanumeric identifier for the raw data processing.
         examples:
-        - value: GRCh38
-        - value: https://example.org/grch38.fa
-        slot_uri: ei:reference_genome
+        - value: RAWPROC001
+        slot_uri: ei:raw_data_processing_id
         domain: Raw Data Processing
         range: string
         multivalued: false
@@ -1642,8 +1643,7 @@ classes:
           modification to the original annotation has been applied (e.g. 3' UTR extension)
           and include modified annotation file employed in the analysis.
         examples:
-        - value: Ensembl v101
-        - value: https://example.org/ensembl_v101.gtf
+        - value: GENCODE v44
         slot_uri: ei:genome_annotation
         domain: Raw Data Processing
         range: string
@@ -1675,7 +1675,7 @@ classes:
       library_structure:
         identifier: false
         required: false
-        description: seqspec format
+        description: The structure of the library used.
         examples:
         - value: Single-cell 3' library
         slot_uri: ei:library_structure
@@ -1686,9 +1686,10 @@ classes:
       mapping_and_demultiplexing_software:
         identifier: false
         required: false
-        description: Reads/UMI
+        description: The software used during the mapping and demultiplexing of the
+          raw data.
         examples:
-        - value: Cell Ranger 6.0.0
+        - value: Cell Ranger 7.2.0
         slot_uri: ei:mapping_and_demultiplexing_software
         domain: Raw Data Processing
         range: string
@@ -1708,7 +1709,8 @@ classes:
       sequencing_saturation:
         identifier: false
         required: false
-        description: Depending on number of cells recovered (not targeted) and technology
+        description: Fraction of reads from already-observed UMIs, showing how fully
+          the library was sequenced.
         examples:
         - value: 95% sequencing saturation
         slot_uri: ei:sequencing_saturation
@@ -1722,7 +1724,7 @@ classes:
         description: Show Unique Molecular Identifiers (UMIs) per barcode distribution
           and threshold applied
         examples:
-        - value: 'Threshold: 10 UMIs per barcode'
+        - value: Knee plot inspected; inflection point at ~800 UMIs per barcode
         slot_uri: ei:umis_barcode_distribution_qc
         domain: Raw Data Processing
         range: string
@@ -1735,7 +1737,7 @@ classes:
           cells from non-cells. Description of algorithm (if any) and parameters used
           to determine cells or non-cells.
         examples:
-        - value: 'Threshold: 5 UMIs for cell detection'
+        - value: EmptyDrops (FDR <0.01) as implemented in Cell Ranger 7.2.0
         slot_uri: ei:cell_non_cell_filtering_strategy
         domain: Raw Data Processing
         range: string
@@ -1747,7 +1749,7 @@ classes:
         description: Cells/nuclei discarded based on % mitochondrial reads, % rRNA
           reads, etc.
         examples:
-        - value: Cells with >20% mitochondrial reads discarded
+        - value: "Cells with \u226515% mitochondrial reads discarded"
         slot_uri: ei:other_quality_filters_applied
         domain: Raw Data Processing
         range: string
@@ -1768,7 +1770,8 @@ classes:
       predicted_doublet_rate_qc:
         identifier: false
         required: false
-        description: Depending on number of cells recovered (not targeted) and technology
+        description: Expected or computed proportion of barcodes containing two or
+          more cells, and the method used to estimate it.
         examples:
         - value: 'Predicted doublet rate: 1.5%'
         slot_uri: ei:predicted_doublet_rate_qc
@@ -1782,7 +1785,8 @@ classes:
         description: If carried out, show SNP partitioning quality (e.g. SNP UMAP
           embedding or covariance matrix), algorithm used
         examples:
-        - value: SNP UMAP embedding using CellSNP
+        - value: cellsnp-lite + Vireo
+        - value: 4 donors demultiplexed
         slot_uri: ei:individual_organism_snp_demultiplexing
         domain: Raw Data Processing
         range: string
@@ -1791,10 +1795,10 @@ classes:
       assembly_name:
         identifier: false
         required: false
-        description: Name/version of the assembly provided by the submitter that is
-          used in the genome browsers and in the community
+        description: The name and version of the reference genome assembly that the
+          reads were aligned to.
         examples:
-        - value: JCVI_ISG_i3_1.0
+        - value: GRCh38.p14
         slot_uri: mixs:assembly_name
         domain: Raw Data Processing
         range: string
@@ -1803,11 +1807,10 @@ classes:
       extrachrom_elements:
         identifier: false
         required: false
-        description: Do plasmids exist of significant phenotypic consequence (e.g.
-          ones that determine virulence or antibiotic resistance). Megaplasmids? Other
-          plasmids (borrelia has 15+ plasmids)
+        description: The number of extrachromosomal genomes in the reference used
+          for alignment (e.g. mitochondrial or chloroplast genomes).
         examples:
-        - value: '5'
+        - value: 'True'
         slot_uri: mixs:extrachrom_elements
         domain: Raw Data Processing
         range: string
@@ -1816,10 +1819,10 @@ classes:
       assembly_qual:
         identifier: false
         required: false
-        description: The assembly quality category is based on sets of criteria outlined
-          for each assembly quality category.
+        description: The quality category of the reference genome assembly used for
+          alignment.
         examples:
-        - value: High-quality draft genome
+        - value: Finished genome
         slot_uri: mixs:assembly_qual
         domain: Raw Data Processing
         range: enum
@@ -1828,15 +1831,11 @@ classes:
       assembly_software:
         identifier: false
         required: false
-        description: Tool(s) used for assembly, including version number and parameters
+        description: If a de novo transcriptome was assembled (e.g. for a non-model
+          organism), the tool, version and parameters used, separated by semicolons
+          (;).
         examples:
-        - value: metaSPAdes;3.11.0;kmer set 21
-        - value: '33'
-        - value: '55'
-        - value: '77'
-        - value: '99'
-        - value: '121'
-        - value: default parameters otherwise
+        - value: Trinity;2.15.1;default parameters
         slot_uri: mixs:assembly_software
         domain: Raw Data Processing
         range: string
@@ -1845,11 +1844,10 @@ classes:
       annot:
         identifier: false
         required: false
-        description: Tool used for annotation, or for cases where annotation was provided
-          by a community jamboree or model organism database rather than by a specific
-          submitter
+        description: The source and version of the gene annotation used to assign
+          reads to genes.
         examples:
-        - value: prokka
+        - value: GENCODE v44
         slot_uri: mixs:annot
         domain: Raw Data Processing
         range: string
@@ -1858,10 +1856,10 @@ classes:
       feat_pred:
         identifier: false
         required: false
-        description: Method used to predict UViGs features such as ORFs, integration
-          site, etc
+        description: If a de novo transcriptome was assembled, the tool, version and
+          parameters used to predict coding regions, separated by semicolons (;).
         examples:
-        - value: Prodigal;2.6.3;default parameters
+        - value: TransDecoder;5.7.1;default parameters
         slot_uri: mixs:feat_pred
         domain: Raw Data Processing
         range: string
@@ -1870,9 +1868,10 @@ classes:
       compl_software:
         identifier: false
         required: false
-        description: Tools used for completion estimate, i.e. checkm, anvi'o, busco
+        description: The tool and version used to estimate the completeness of the
+          reference genome or transcriptome.
         examples:
-        - value: checkm
+        - value: BUSCO 5.7.1
         slot_uri: mixs:compl_software
         domain: Raw Data Processing
         range: string
@@ -1881,11 +1880,12 @@ classes:
       sim_search_meth:
         identifier: false
         required: false
-        description: Tool used to compare ORFs with database, along with version and
-          cutoffs used
+        description: If a de novo transcriptome was assembled, the tool, version and
+          settings used to annotate transcripts against a database, separated by semicolons
+          (;).
         examples:
-        - value: HMMER3;3.1b2;hmmsearch
-        - value: cutoff of 50 on score
+        - value: DIAMOND;2.1.9;blastp
+        - value: e-value 1e-5 against UniProtKB/Swiss-Prot
         slot_uri: mixs:sim_search_meth
         domain: Raw Data Processing
         range: string
@@ -1894,10 +1894,10 @@ classes:
       sop:
         identifier: false
         required: false
-        description: Standard operating procedures used in assembly and/or annotation
-          of genomes, metagenomes or environmental sequences
+        description: A link to the standard operating procedures used to build the
+          reference and annotation, and to process the single-cell data.
         examples:
-        - value: http://press.igsb.anl.gov/earthmicrobiome/protocols-and-standards/its/
+        - value: https://example.com/sops/scrnaseq_reference_build_and_annotation.pdf
         slot_uri: mixs:sop
         domain: Raw Data Processing
         range: string
@@ -1916,12 +1916,23 @@ classes:
         range: string
         multivalued: false
         inlined: false
+      downstream_processing_id:
+        identifier: true
+        required: true
+        description: A unique alphanumeric identifier for the downstream processing.
+        examples:
+        - value: DOWNPROC001
+        slot_uri: ei:downstream_processing_id
+        domain: Downstream Processing
+        range: string
+        multivalued: false
+        inlined: false
       clustering_algorithm_and_version:
         identifier: false
         required: false
-        description: If compared/integrated with existing datasets
+        description: The clustering algorithm and software version used to group cells.
         examples:
-        - value: Louvain 0.8.0
+        - value: Leiden (leidenalg 0.10.2)
         slot_uri: ei:clustering_algorithm_and_version
         domain: Downstream Processing
         range: string
@@ -1930,10 +1941,11 @@ classes:
       clustering_parameters:
         identifier: false
         required: false
-        description: If compared/integrated with existing datasets
+        description: Parameters used for clustering, e.g. resolution and number of
+          neighbours.
         examples:
-        - value: 'Resolution: 0.6'
-        - value: 'K-nearest neighbors: 10'
+        - value: 'Resolution: 0.8'
+        - value: 'K-nearest neighbours: 15'
         slot_uri: ei:clustering_parameters
         domain: Downstream Processing
         range: string
@@ -1942,9 +1954,10 @@ classes:
       integration_batch_correction:
         identifier: false
         required: false
-        description: If compared/integrated with existing datasets
+        description: Method and version used to integrate datasets or correct batch
+          effects.
         examples:
-        - value: Harmony v1.0
+        - value: Harmony 1.2.0
         slot_uri: ei:integration_batch_correction
         domain: Downstream Processing
         range: string
@@ -1952,6 +1965,17 @@ classes:
         inlined: false
   Data Availability Checklist:
     attributes:
+      study_id:
+        identifier: false
+        required: true
+        description: A unique alphanumeric identifier for this study
+        examples:
+        - value: STUDY001
+        slot_uri: ei:study_id
+        domain: Data Availability Checklist
+        range: string
+        multivalued: false
+        inlined: false
       source_code:
         identifier: false
         required: false
@@ -1959,7 +1983,7 @@ classes:
           and downstream analysis of the dataset.
         examples:
         - value: 'Source code is hosted on GitHub and includes custom algorithms for
-            UMI count normalization. The repository can be found at: https://github.com/user/umi-normalization.'
+            UMI count normalisation. The repository can be found at: https://github.com/user/umi-normalization.'
         slot_uri: ei:source_code
         domain: Data Availability Checklist
         range: string
@@ -1984,7 +2008,7 @@ classes:
         identifier: false
         required: false
         description: Gene or transcript names should be listed as Ensembl (or other
-          standardized ID), with gene short names in metadata.
+          standardised ID), with gene short names in metadata.
         examples:
         - value: ENSG00000139618
         slot_uri: ei:ensembl_ids
@@ -2001,8 +2025,8 @@ classes:
         - value: Functional gene annotations
         - value: including Gene Ontology (GO) terms
         - value: are provided in the metadata. For example
-        - value: the gene 'ENSG00000139618' (BRCA1) is annotated with the GO term
-            'GO:0003674' (DNA binding).
+        - value: the gene 'ENSG00000139618' (BRCA2) is annotated with the GO term
+            'GO:0003677' (DNA binding).
         slot_uri: ei:functional_gene_annotations
         domain: Data Availability Checklist
         range: string
@@ -2011,8 +2035,8 @@ classes:
       protein_models:
         identifier: false
         required: false
-        description: FASTA file with (or stable link to) the predicted proteins associated
-          to genes in the UMI count matrix and matching IDs.
+        description: A stable link to the predicted proteins associated to genes in
+          the UMI count matrix and matching IDs.
         examples:
         - value: 'The protein sequences for genes are provided in a FASTA file available
             at: https://example.com/protein_models.fasta'
@@ -2028,7 +2052,7 @@ classes:
         description: Table mapping cell IDs to cluster/cell type/broad cell type annotations.
         examples:
         - value: Cell metadata includes information such as cell type annotations
-            ('Tumor'
+            ('Tumour'
         - value: '''Normal'') and experimental conditions (''Control'''
         - value: '''Treatment''). This data is available in a table at: https://example.com/cell_metadata.csv.'
         slot_uri: ei:cell_metadata
@@ -2044,7 +2068,7 @@ classes:
         examples:
         - value: Normalised gene expression data at the cluster level is provided
             in a tab-delimited text file. For example
-        - value: 'gene ''ENSG00000139618'' (BRCA1) has expression values for clusters:
+        - value: 'gene ''ENSG00000139618'' (BRCA2) has expression values for clusters:
             Cluster_1: 1200'
         - value: 'Cluster_2: 900. The full expression table is available at: https://example.com/cluster_level_expression.csv.'
         slot_uri: ei:cluster_level_normalised_expression_tables
@@ -2082,9 +2106,9 @@ classes:
       file_id:
         identifier: true
         required: true
-        description: A unique alphanumeric identifier for this file
+        description: A unique alphanumeric identifier for this file.
         examples:
-        - value: STUDY001
+        - value: FILE001
         slot_uri: ei:file_id
         domain: File
         range: string
@@ -2117,9 +2141,9 @@ classes:
       read_1_file:
         identifier: false
         required: true
-        description: The name or accession of the file that contains read 1.
+        description: The name of the data file that contains read 1.
         examples:
-        - value: file1_r1.fastq.gz
+        - value: single_cell_read1_1.fastq.gz
         slot_uri: ei:read_1_file
         domain: File
         range: file
@@ -2128,44 +2152,21 @@ classes:
       read_2_file:
         identifier: false
         required: false
-        description: The name or accession of the file that contains read 2.
+        description: The name of the data file that contains read 2.
         examples:
-        - value: file2_r2.fastq.gz
+        - value: single_cell_read2_1.fastq.gz
         slot_uri: ei:read_2_file
         domain: File
         range: file
-        multivalued: false
-        inlined: false
-      index_1_file:
-        identifier: false
-        required: false
-        description: The name of the file that contains index 1.
-        examples:
-        - value: file1_i1.fastq.gz
-        slot_uri: ei:index_1_file
-        domain: File
-        range: string
-        multivalued: false
-        inlined: false
-      index_2_file:
-        identifier: false
-        required: false
-        description: The name of the file that contains index 2.
-        examples:
-        - value: file2_i2.fastq.gz
-        slot_uri: ei:index_2_file
-        domain: File
-        range: string
         multivalued: false
         inlined: false
       read_1_file_checksum:
         identifier: false
         required: true
         description: Result of a hash function calculated on the content of the read
-          1 file  to verify file integrity. Commonly used algorithms include MD5 and
-          SHA-1. The checksums should be separated by a comma (,).
+          1 file to verify file integrity. Commonly used algorithms include MD5.
         examples:
-        - value: f8d29e41a73b5c02de9a6fb314e7c8ad
+        - value: 3181f0f98825ca11a47185e9d534a2b7
         slot_uri: ei:read_1_file_checksum
         domain: File
         range: string
@@ -2175,11 +2176,56 @@ classes:
         identifier: false
         required: false
         description: Result of a hash function calculated on the content of the read
-          2 file  to verify file integrity. Commonly used algorithms include MD5 and
-          SHA-1. The checksums should be separated by a comma (,).
+          2 file to verify file integrity. Commonly used algorithms include MD5.
         examples:
-        - value: a3f4c1b29d8e57fa41b02de6c7f9ab83
+        - value: 3181f0f98825ca11a47185e9d534a2b7
         slot_uri: ei:read_2_file_checksum
+        domain: File
+        range: string
+        multivalued: false
+        inlined: false
+      index_1_file:
+        identifier: false
+        required: false
+        description: The name of the file that contains index 1.
+        examples:
+        - value: single_cell_index1_1.fastq.gz
+        slot_uri: ei:index_1_file
+        domain: File
+        range: file
+        multivalued: false
+        inlined: false
+      index_2_file:
+        identifier: false
+        required: false
+        description: The name of the file that contains index 2.
+        examples:
+        - value: single_cell_index2_1.fastq.gz
+        slot_uri: ei:index_2_file
+        domain: File
+        range: file
+        multivalued: false
+        inlined: false
+      index_1_file_checksum:
+        identifier: false
+        required: false
+        description: Result of a hash function calculated on the content of the index
+          1 file to verify file integrity. Commonly used algorithms include MD5.
+        examples:
+        - value: 3181f0f98825ca11a47185e9d534a2b7
+        slot_uri: ei:index_1_file_checksum
+        domain: File
+        range: string
+        multivalued: false
+        inlined: false
+      index_2_file_checksum:
+        identifier: false
+        required: false
+        description: Result of a hash function calculated on the content of the index
+          2 file to verify file integrity. Commonly used algorithms include MD5.
+        examples:
+        - value: 3181f0f98825ca11a47185e9d534a2b7
+        slot_uri: ei:index_2_file_checksum
         domain: File
         range: string
         multivalued: false
@@ -2187,14 +2233,25 @@ classes:
       white_list_barcode_file:
         identifier: false
         required: false
-        description: 'A file containing the known cell barcodes in the
-
-          dataset.'
+        description: A file containing the known cell barcodes in the dataset.
         examples:
-        - value: barcodes.tsv
+        - value: single_cell_white_list_barcode_file1.tsv
         slot_uri: ei:white_list_barcode_file
         domain: File
         range: file
+        multivalued: false
+        inlined: false
+      white_list_barcode_file_checksum:
+        identifier: false
+        required: false
+        description: Result of a hash function calculated on the content of the whitelist
+          barcode file to verify file integrity. Commonly used algorithms include
+          MD5.
+        examples:
+        - value: 9a9849337e730752c436860f4dd04e93
+        slot_uri: ei:white_list_barcode_file_checksum
+        domain: File
+        range: string
         multivalued: false
         inlined: false
   Expression Data Process Setting:
@@ -2225,7 +2282,8 @@ classes:
       matrix_type:
         identifier: false
         required: false
-        description: Matrix Type
+        description: The type of values stored in the expression matrix, e.g. raw
+          counts or normalised values.
         examples:
         - value: raw_counts
         slot_uri: ei:matrix_type
@@ -2236,7 +2294,8 @@ classes:
       reference_genome:
         identifier: false
         required: true
-        description: The associated reference genome
+        description: A stable link to the reference genome used, including its version
+          where possible.
         examples:
         - value: https://reference-genome-example.com
         slot_uri: ei:reference_genome
@@ -2260,7 +2319,7 @@ classes:
         required: false
         description: Any normalisation processing performed
         examples:
-        - value: Log normalisation
+        - value: Log Normalisation
         slot_uri: ei:normalisation_method
         domain: Expression Data Process Setting
         range: enum
@@ -2271,8 +2330,7 @@ classes:
         required: false
         description: Number of Highly Variable Genes
         examples:
-        - value: seurat_v3
-        - value: n=2000
+        - value: '2000'
         slot_uri: ei:highly_variable_gene_selection
         domain: Expression Data Process Setting
         range: string
@@ -2294,7 +2352,7 @@ classes:
         required: false
         description: Number of nearest neighbours used to calculate cluster membership
         examples:
-        - value: pca:50
+        - value: '15'
         slot_uri: ei:n_neighbours
         domain: Expression Data Process Setting
         range: string
@@ -2304,7 +2362,8 @@ classes:
         identifier: false
         required: false
         description: Algorithm used to create clusters
-        examples: []
+        examples:
+        - value: Leiden
         slot_uri: ei:clustering_algorithm
         domain: Expression Data Process Setting
         range: string
@@ -2315,7 +2374,7 @@ classes:
         required: false
         description: Resolution parameter
         examples:
-        - value: '2.5'
+        - value: '0.8'
         slot_uri: ei:clustering_resolution
         domain: Expression Data Process Setting
         range: string
@@ -2324,7 +2383,7 @@ classes:
       clustering_distance_metric:
         identifier: false
         required: false
-        description: Metic used to calculate a points distance to others
+        description: Metric used to calculate a point's distance to others
         examples:
         - value: cosine
         slot_uri: ei:clustering_distance_metric
@@ -2336,18 +2395,21 @@ classes:
         identifier: false
         required: false
         description: Primary software packages used for analysis
-        examples: []
+        examples:
+        - value: Scanpy 1.10.1; anndata 0.10.7; Harmony 1.2.0
         slot_uri: ei:software_versions
         domain: Expression Data Process Setting
         range: string
         multivalued: false
         inlined: false
-      cell-type%20annotation:
+      cell_type_annotation:
         identifier: false
         required: false
         description: Tools and Databases used for cell annotation
-        examples: []
-        slot_uri: ei:cell-type%20annotation
+        examples:
+        - value: CellTypist (Immune_All_Low model)
+        - value: refined manually using canonical marker genes from PanglaoDB
+        slot_uri: ei:cell_type_annotation
         domain: Expression Data Process Setting
         range: string
         multivalued: false
@@ -2356,7 +2418,8 @@ classes:
         identifier: false
         required: false
         description: URL of the deposited pipeline used to create this data
-        examples: []
+        examples:
+        - value: https://nf-co.re/scrnaseq
         slot_uri: ei:generated_by_pipeline
         domain: Expression Data Process Setting
         range: string
@@ -2366,7 +2429,8 @@ classes:
         identifier: false
         required: false
         description: Any other information
-        examples: []
+        examples:
+        - value: Donor 3 was processed in a separate batch and corrected with Harmony.
         slot_uri: ei:notes
         domain: Expression Data Process Setting
         range: string
@@ -2407,14 +2471,14 @@ classes:
         range: string
         multivalued: false
         inlined: false
-      expression_data_setting_id:
+      expression_data_process_setting_id:
         identifier: false
         required: true
         description: A unique alphanumeric identifier for the expression data process
           setting
         examples:
         - value: EXPSET001
-        slot_uri: ei:expression_data_setting_id
+        slot_uri: ei:expression_data_process_setting_id
         domain: Expression Data File
         range: string
         multivalued: false
@@ -2424,7 +2488,7 @@ classes:
         required: true
         description: Expression data file name
         examples:
-        - value: exp_file.csv
+        - value: single_cell_expression_data_file1.h5ad
         slot_uri: ei:expression_data_file
         domain: Expression Data File
         range: file
@@ -2433,9 +2497,9 @@ classes:
       expression_data_file_checksum:
         identifier: false
         required: true
-        description: calculated md5 checksum for this file
+        description: The MD5 checksum calculated for this file.
         examples:
-        - value: 9e4b7a23f6c1d0ab85f29c47e3d8a610
+        - value: eb3baea9e6df8b033dbe0495765286ce
         slot_uri: ei:expression_data_file_checksum
         domain: Expression Data File
         range: string
@@ -2446,7 +2510,7 @@ classes:
         required: true
         description: The format of the expression file, such as h5ad or rds
         examples:
-        - value: csv
+        - value: h5ad
         slot_uri: ei:expression_data_file_format
         domain: Expression Data File
         range: enum
@@ -2457,7 +2521,7 @@ classes:
         required: false
         description: The number of cells represented in the expression data
         examples:
-        - value: '4'
+        - value: '12458'
         slot_uri: ei:n_cells
         domain: Expression Data File
         range: string
@@ -2466,9 +2530,9 @@ classes:
       n_genes:
         identifier: false
         required: false
-        description: The number of genese represented in the expression data
+        description: The number of genes represented in the expression data.
         examples:
-        - value: '50'
+        - value: '33538'
         slot_uri: ei:n_genes
         domain: Expression Data File
         range: string
@@ -2479,7 +2543,7 @@ classes:
         required: false
         description: Size of the file recorded in bytes
         examples:
-        - value: '90'
+        - value: '524288000'
         slot_uri: ei:file_size_bytes
         domain: Expression Data File
         range: string
@@ -2809,7 +2873,7 @@ enums:
       : {}
       imputed: {}
       log1p: {}
-      nomalised: {}
+      normalised: {}
       pseudobulk: {}
       raw_counts: {}
       scaled: {}
@@ -2840,8 +2904,8 @@ enums:
       euclidean: {}
       hamming: {}
       jaccard: {}
-      manhatten: {}
-      mehalanobis: {}
+      mahalanobis: {}
+      manhattan: {}
   Expression_data_file_format:
     permissible_values:
       ? ''
@@ -2906,7 +2970,7 @@ enums:
       Centrifugation: {}
       Fluorescence-activated Cell Sorting (FACS): {}
       Magnetic levitation: {}
-      Raman-spectometry sorting, cell culture: {}
+      Raman-spectrometry sorting, cell culture: {}
   Tissue_dissociation:
     permissible_values:
       ? ''
